@@ -62,8 +62,8 @@ $(PCAPPP_DONE):
 	stg import -s ../patch/series
 	popd
 
-	cd $(PCAPPLUSPLUS_DIR) && cmake -S . -B build && cmake --build build
-	cd build && make && sudo cmake --install .
+	cd $(PCAPPLUSPLUS_DIR) && cmake -S . -B build && cmake --build build -j$(SONIC_CONFIG_MAKE_JOBS)
+	cd build && make -j$(SONIC_CONFIG_MAKE_JOBS) && sudo cmake --install .
 
 	touch $@
 
